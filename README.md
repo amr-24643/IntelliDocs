@@ -1,96 +1,168 @@
-# IntelliDocs
+# IntelliDocs – AI-Powered PDF Assistant
 
-### AI-Powered Intelligent Document Assistant
+IntelliDocs is an AI-powered document assistant that helps users understand and interact with PDF documents. It allows users to upload PDFs, generate summaries, ask questions, retrieve relevant information, and compare documents through an intelligent web application.
 
-IntelliDocs is an AI-powered platform designed to help people understand, search, analyse, improve, and work with documents. It aims to combine document intelligence, conversational AI, voice interaction, and automated document workflows in one application.
+## Key Features
 
-> Upload a document, ask questions in natural language, find the information you need, and let AI assist with document-related tasks.
+- **PDF Upload:** Upload and manage PDF documents securely.
+- **AI Summarization:** Generate concise summaries of lengthy documents.
+- **Chat with PDFs:** Ask questions in natural language and receive context-aware answers.
+- **RAG-Based Retrieval:** Retrieve relevant document content using embeddings and vector search.
+- **Page References:** Get answers grounded in document content with relevant page references.
+- **PDF Comparison:** Compare two documents and identify important similarities and differences.
+- **User Authentication:** Secure registration, login and user-specific document access.
+- **Conversation History:** Access and manage previous document conversations.
 
-## Vision
+## Technology Stack
 
-Working with lengthy documents can be time-consuming. IntelliDocs aims to make documents easier to understand and manage for students, professionals, researchers, and teams.
-
-## Planned Features
-
-- **Chat with documents:** Ask questions about uploaded documents and receive context-aware answers.
-- **Source-grounded answers:** Show relevant page or section references where available.
-- **Smart document search:** Find exact words and phrases, and discover related information through semantic search.
-- **Document summaries:** Generate concise summaries, chapter summaries, key points, and revision notes.
-- **Writing assistance:** Detect grammar and spelling issues, rewrite content, and simplify complex text.
-- **Document analysis:** Extract useful information from text, tables, and supported document elements.
-- **Document comparison:** Compare document versions and highlight meaningful differences.
-- **Document editing:** Assist with formatting and content improvements, then export updated documents.
-- **Voice assistant:** Use voice input and text-to-speech to interact with the same document assistant.
-- **AI study mode:** Create learning notes, practice questions, and quizzes from study material.
-- **Agentic workflows:** Coordinate document tasks using AI tools, with user review before important changes.
-
-## Planned Technology Stack
-
-| Area | Technologies |
+| Component | Technologies |
 |---|---|
-| Frontend | React, TypeScript |
+| Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
-| Document processing | Docling, PyMuPDF, python-docx |
-| AI and orchestration | LLM API, LangGraph |
-| Retrieval | RAG, embeddings, Qdrant |
-| Data and background jobs | PostgreSQL, Redis, Celery |
-| Containerization | Docker |
-| CI/CD | GitHub Actions; Jenkins exploration |
-| Cloud and infrastructure | AWS, Terraform, Kubernetes |
-| Monitoring | Prometheus, Grafana |
+| Database | SQLite, PostgreSQL configuration |
+| AI Integration | Google Gemini API |
+| PDF Processing | PyMuPDF |
+| Embeddings | Sentence Transformers |
+| Vector Database | ChromaDB |
+| Authentication | JWT |
+| Containerization | Docker, Docker Compose |
 
-The stack may evolve as the project is implemented and tested.
+## Application Architecture
 
-## High-Level Architecture
+1. Users register and log in.
+2. Users upload PDF documents through the React frontend.
+3. FastAPI validates and extracts text from uploaded PDFs.
+4. Extracted text is divided into smaller chunks.
+5. Sentence Transformers generate embeddings for the document chunks.
+6. ChromaDB stores and retrieves relevant document content.
+7. Gemini uses the retrieved context to generate summaries and answers.
+8. Users can view responses, page references and previous conversations.
 
-1. A user uploads a supported document.
-2. The backend validates and processes the document, extracting text and supported document elements.
-3. Content is divided into searchable chunks and indexed for retrieval.
-4. The AI layer retrieves relevant context and uses it to answer questions or perform supported tasks.
-5. The user interacts through the web chat or voice interface.
-6. For editing workflows, the user reviews proposed changes before the updated file is generated.
+## Project Structure
 
-## Development Roadmap
-
-- [ ] Set up the project structure and development environment.
-- [ ] Build document upload and processing for PDF, DOCX, and TXT.
-- [ ] Add document summaries and key-point extraction.
-- [ ] Implement chat with documents and retrieval-augmented generation (RAG).
-- [ ] Add exact and semantic search with source references.
-- [ ] Build grammar and writing assistance.
-- [ ] Add document editing and export.
-- [ ] Implement document comparison and report generation.
-- [ ] Integrate voice interaction and AI study mode.
-- [ ] Add agentic workflows and approval steps.
-- [ ] Containerize the application and establish automated testing and CI/CD.
-- [ ] Deploy to AWS and add infrastructure automation and monitoring.
+```text
+IntelliDocs/
+├── backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── models.py
+│   │   ├── database.py
+│   │   └── main.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── index.html
+├── docker-compose.yml
+├── PROJECT_PROGRESS.md
+├── .gitignore
+└── README.md
+```
 
 ## Getting Started
 
-The project is currently in its initial setup stage. Setup instructions, environment variables, and run commands will be added as the application components are implemented.
+### Prerequisites
 
-## Project Status
+- Python 3.11+
+- Node.js and npm
+- Google Gemini API key
 
-**Status:** In development — planning and initial setup.
+### 1. Clone the Repository
 
-Features and technologies listed above are planned; they should not be considered implemented until their corresponding code and tests are added.
+```bash
+git clone https://github.com/amr-24643/IntelliDocs.git
+cd IntelliDocs
+```
 
-## Security and Privacy Goals
+### 2. Set Up the Backend
 
-- Validate uploaded files and restrict supported file types and sizes.
-- Keep documents isolated between users.
-- Protect credentials and secrets using environment-based configuration.
-- Require user review before applying significant document modifications.
-- Avoid exposing private document content in logs.
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-## Contributing
+Create your environment file:
 
-This is an actively developing portfolio project. Suggestions, bug reports, and contributions are welcome.
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `backend/.env` and configure your Gemini API key, a currently supported Gemini model, and the application settings.
+
+Never commit your actual `.env` file or API key.
+
+Start the backend:
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+Backend API: `http://127.0.0.1:8000`
+
+API documentation: `http://127.0.0.1:8000/docs`
+
+### 3. Set Up the Frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+
+## Running Tests
+
+From the backend directory:
+
+```powershell
+python -m pytest
+```
+
+To build the frontend:
+
+```powershell
+cd frontend
+npm run build
+```
+
+## Security
+
+- JWT-based authentication.
+- User-specific document access controls.
+- PDF file validation and upload size restrictions.
+- Environment-based configuration for API credentials.
+- Sensitive files and local storage excluded through `.gitignore`.
+
+## Current Project Status
+
+**Status: Active Development**
+
+The core document upload, processing, authentication, summarization, RAG-based chat, document comparison and conversation management workflows have been implemented. Further integration testing and deployment work are ongoing.
+
+## Future Improvements
+
+- Cloud deployment on AWS.
+- CI/CD automation.
+- Docker-based production deployment.
+- Improved monitoring and logging.
+- Additional document formats and OCR support.
 
 ## Author
 
-Developed as a practical AI, software engineering, and cloud/DevOps learning project.
+**Amrutha I H**
+
+MCA Student | Cloud Computing and DevOps
+
+GitHub: [amr-24643](https://github.com/amr-24643)
 
 ---
 
-**IntelliDocs — Understand documents. Discover insights. Work smarter.**
+**IntelliDocs – Understand your documents. Get answers intelligently.**
