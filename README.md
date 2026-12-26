@@ -1,145 +1,53 @@
-# IntelliDocs
+# IntelliDocs – AI-Powered PDF Assistant
 
-IntelliDocs is an AI-powered document assistant for uploading PDFs, generating grounded summaries, chatting with document content using RAG, and comparing two documents.
+IntelliDocs is an AI-powered document assistant that helps users understand and work with PDF documents. Users can upload PDFs, generate summaries, ask questions about document content, and compare two documents.
 
-## Technology
+The application uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate context-based answers with page references.
 
-- React, TypeScript, Vite, Axios, React Router, Lucide
-- Python, FastAPI, Pydantic, SQLAlchemy
-- PostgreSQL
-- PyMuPDF
-- Sentence Transformers and ChromaDB
-- Google Gemini API through `google-genai`
-- Docker and Docker Compose
+## Features
+
+- **PDF Upload:** Upload and manage PDF documents.
+- **AI Summarization:** Generate summaries of uploaded documents.
+- **Document Chat:** Ask questions and receive answers based on document content.
+- **Source References:** View relevant page references for answers.
+- **Document Comparison:** Compare two PDFs to identify similarities and differences.
+- **User Authentication:** Register, log in, and access user-specific documents.
+- **Conversation History:** Access and manage previous document conversations.
+- **Secure Document Management:** Users can access and delete their own documents.
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| UI and Routing | CSS, React Router, Lucide |
+| API Communication | Axios |
+| Backend | Python, FastAPI, Pydantic |
+| Database | SQLite, PostgreSQL |
+| PDF Processing | PyMuPDF |
+| Embeddings | Sentence Transformers |
+| Vector Database | ChromaDB |
+| AI Model | Google Gemini API |
+| Authentication | JWT, Password Hashing |
+| Containerization | Docker, Docker Compose |
+
+## Project Architecture
+
+IntelliDocs follows a document-processing and RAG-based architecture.
+
+1. The user uploads a PDF through the React frontend.
+2. FastAPI validates the uploaded file.
+3. PyMuPDF extracts text and page information.
+4. The extracted text is divided into smaller chunks.
+5. Sentence Transformers converts the chunks into numerical embeddings.
+6. ChromaDB stores the embeddings with document and page information.
+7. When a user asks a question, relevant chunks are retrieved.
+8. Gemini generates an answer using the retrieved document content.
+9. The application returns the answer with relevant source references.
 
 ## Project Structure
 
 ```text
-backend/app/
-  routers/       Authentication, documents, summary, chat, comparison
-  services/      PDF, embeddings, ChromaDB, Gemini, RAG, summary, comparison
-  models.py      SQLAlchemy entities
-  schemas.py     API request/response models
-frontend/src/
-  context/       Authentication state
-  services/      Axios API client
-  types.ts       TypeScript models
-  App.tsx        Routed application
-```
-
-## Configuration
-
-Copy `backend/.env.example` to `backend/.env` for local backend execution.
-For persistent local sessions, set `SECRET_KEY` in `backend/.env` to a unique random value of at least 32 characters; otherwise a new development key is generated each time the backend starts.
-
-Required for real AI responses:
-
-```text
-GEMINI_API_KEY=your_google_api_key
-GEMINI_MODEL=gemini-2.0-flash
-```
-
-Never commit a real API key. Use environment variables or Docker Compose environment overrides.
-
-## Local Backend
-
-```powershell
-cd D:\IntelliDocs\backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-# Enter your Gemini key in backend/.env
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Without `DATABASE_URL`, the backend uses local SQLite for development. PostgreSQL is used by Docker Compose.
-
-## Local Frontend
-
-```powershell
-cd D:\IntelliDocs\frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-## Docker Compose
-
-Create a root `.env` file containing the Gemini key, a unique JWT secret, and a PostgreSQL password:
-
-```text
-GEMINI_API_KEY=your_google_api_key
-GEMINI_MODEL=gemini-2.0-flash
-SECRET_KEY=a-unique-random-secret-at-least-32-characters-long
-POSTGRES_PASSWORD=use-a-unique-url-safe-postgres-password
-```
-
-Then run:
-
-```powershell
-cd D:\IntelliDocs
-docker compose up --build
-```
-
-- Frontend: `http://localhost:5173`
-- Backend docs: `http://localhost:8000/docs`
-- Health: `http://localhost:8000/health`
-
-PostgreSQL, uploaded files, and ChromaDB data use named Docker volumes.
-
-## How RAG Works
-
-1. PyMuPDF extracts text and page text.
-2. Text is cleaned and split into overlapping chunks.
-3. Sentence Transformer embeddings are stored in ChromaDB by document and user.
-4. The question is embedded and relevant chunks are retrieved.
-5. Gemini receives only relevant excerpts and must answer from those excerpts.
-6. Returned source references contain extracted pages and matching excerpts.
-
-If no relevant chunks pass the similarity threshold, the application says the information was not found.
-
-## API Overview
-
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `POST /api/documents/upload`
-- `GET /api/documents/`
-- `GET /api/documents/{document_id}`
-- `DELETE /api/documents/{document_id}`
-- `POST /api/documents/{document_id}/summary`
-- `POST /api/documents/{document_id}/chat`
-- `GET /api/documents/{document_id}/conversations`
-- `GET /api/conversations/{conversation_id}`
-- `DELETE /api/conversations/{conversation_id}`
-- `POST /api/compare`
-- `GET /health`
-
-## Testing
-
-```powershell
-cd D:\IntelliDocs\backend
-pip install -r requirements.txt
-pytest
-```
-
-Frontend build:
-
-```powershell
-cd D:\IntelliDocs\frontend
-npm run build
-```
-
-External Gemini calls are isolated in the Gemini service and should be mocked in unit tests. Set a real key only for manual or integration testing.
-
-## Security Notes
-
-- Passwords use bcrypt-SHA256 with verification support for existing bcrypt hashes.
-- Protected APIs require JWT bearer authentication.
-- Document queries are restricted to the authenticated owner.
-- Uploaded filenames are replaced with safe server-generated names.
-- PDF extension, signature, and size are validated.
-- Scanned PDFs are reported as requiring OCR.
-- Health reports success only when the configured database is reachable.
+IntelliDocs/
+│
+├──
